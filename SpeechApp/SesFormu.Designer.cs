@@ -31,6 +31,7 @@ namespace SpeechApp
             lblGosterge = new Label();
             tlpAna = new TableLayoutPanel();
             seslendirmePaneli = new SeslendirmePaneli();
+            dinlemePaneli = new DinlemePaneli();
             statusStrip = new StatusStrip();
             lblBilgi = new ToolStripStatusLabel();
             tlpAna.SuspendLayout();
@@ -51,9 +52,11 @@ namespace SpeechApp
             //
             // tlpAna
             //
-            tlpAna.ColumnCount = 1;
-            tlpAna.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            tlpAna.ColumnCount = 2;
+            tlpAna.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tlpAna.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
             tlpAna.Controls.Add(seslendirmePaneli, 0, 0);
+            tlpAna.Controls.Add(dinlemePaneli, 1, 0);
             tlpAna.Dock = DockStyle.Fill;
             tlpAna.Name = "tlpAna";
             tlpAna.Padding = new Padding(10);
@@ -67,6 +70,13 @@ namespace SpeechApp
             seslendirmePaneli.Margin = new Padding(6);
             seslendirmePaneli.Name = "seslendirmePaneli";
             seslendirmePaneli.TabIndex = 0;
+            //
+            // dinlemePaneli
+            //
+            dinlemePaneli.Dock = DockStyle.Fill;
+            dinlemePaneli.Margin = new Padding(6);
+            dinlemePaneli.Name = "dinlemePaneli";
+            dinlemePaneli.TabIndex = 1;
             //
             // statusStrip
             //
@@ -106,6 +116,7 @@ namespace SpeechApp
         private Label lblGosterge;
         private TableLayoutPanel tlpAna;
         private SeslendirmePaneli seslendirmePaneli;
+        private DinlemePaneli dinlemePaneli;
         private StatusStrip statusStrip;
         private ToolStripStatusLabel lblBilgi;
     }

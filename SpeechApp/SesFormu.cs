@@ -18,20 +18,26 @@ namespace SpeechApp
             // Paneller yüklenirken (kendi Load'larında) tetikledikleri olayı da yakalamak için
             // abonelik, formun Load'unu beklemeden yapıcıda yapılır.
             seslendirmePaneli.DurumDegisti += Paneller_DurumDegisti;
+            dinlemePaneli.DurumDegisti += Paneller_DurumDegisti;
         }
 
         private void SesFormu_FormClosing(object sender, FormClosingEventArgs e)
         {
             seslendirmePaneli.Kapat();
+            dinlemePaneli.Kapat();
         }
 
         private void Paneller_DurumDegisti(object? sender, EventArgs e)
         {
             IslemDurumu okuma = seslendirmePaneli.Durum;
-            IslemDurumu dinleme = IslemDurumu.Bosta;   // dinleme bölümü sonraki modülde eklenecek
+            IslemDurumu dinleme = dinlemePaneli.Durum;
+
+            // Biri çalışırken diğer panel tamamen devre dışı (gri) olur.
+            seslendirmePaneli.Enabled = dinleme == IslemDurumu.Bosta;
+            dinlemePaneli.Enabled = okuma == IslemDurumu.Bosta;
 
             GostergeyiGuncelle(okuma, dinleme);
-            lblBilgi.Text = seslendirmePaneli.OzetBilgi;
+            lblBilgi.Text = $"{seslendirmePaneli.OzetBilgi}     |     {dinlemePaneli.OzetBilgi}";
         }
 
         /// <summary>Üstteki büyük şeritte şu an hangi işlemin aktif olduğunu renkli olarak yazar.</summary>
